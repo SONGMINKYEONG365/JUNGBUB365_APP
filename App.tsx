@@ -233,22 +233,11 @@ const App: React.FC = () => {
 
         {viewMode === 'notes' && (
             <div className="w-full max-w-2xl animate-fade-in bg-white p-6 md:p-10 rounded-xl shadow-2xl h-full overflow-y-auto custom-scrollbar border border-gold/20">
-                <div className="flex flex-wrap justify-between items-center gap-3 mb-8 border-b border-gold/10 pb-4">
-                  <h2 className="text-2xl font-serif font-bold text-navy flex items-center gap-3">
-                    <NotebookPen className="w-6 h-6 text-navy" /> 나의 단상 기록
-                  </h2>
-                  <button onClick={handleOpenNote} className="px-4 py-2 bg-navy text-gold rounded-full hover:bg-black font-serif text-sm shadow-md flex items-center gap-2 whitespace-nowrap shrink-0 transition-all transform active:scale-95">
-                    <PenLine className="w-4 h-4" /> 오늘의 단상 쓰기
-                  </button>
-                </div>
+                <h2 className="text-2xl font-serif font-bold mb-8 text-navy flex items-center gap-3 border-b border-gold/10 pb-4">
+                  <NotebookPen className="w-6 h-6 text-navy" /> 나의 단상 기록 모음
+                </h2>
                 {Object.keys(notes).length === 0 ? (
-                    <div className="text-center py-24 flex flex-col items-center">
-                      <NotebookPen className="w-16 h-16 text-gray-100 mb-4" />
-                      <p className="text-gray-400 font-serif text-lg mb-6">생각을 기록해보세요.</p>
-                      <button onClick={handleOpenNote} className="px-6 py-3 bg-navy text-gold rounded-full hover:bg-black font-serif text-sm shadow-xl flex items-center gap-2 transition-all transform active:scale-95">
-                        <PenLine className="w-4 h-4" /> 오늘의 단상 쓰기
-                      </button>
-                    </div>
+                    <div className="text-center py-24 flex flex-col items-center"><NotebookPen className="w-16 h-16 text-gray-100 mb-4" /><p className="text-gray-400 font-serif text-lg">생각을 기록해보세요.</p></div>
                 ) : (
                     <div className="space-y-6">
                         {Object.entries(notes).sort((a,b) => b[0].localeCompare(a[0])).map(([dateStr, fullText], i) => {
